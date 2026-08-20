@@ -23,7 +23,7 @@ export const resumeProfile: ResumeProfile = {
       summary: 'Ongoing top-up degree in software development.',
     },
     {
-      program: 'Datamatiker',
+      program: 'Computer Science',
       institution: 'UCL University College',
       start: 'Feb 2024',
       end: 'Jun 2026',

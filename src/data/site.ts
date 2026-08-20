@@ -17,7 +17,7 @@ export const siteIdentity: SiteIdentity = {
   intro:
     'I build web applications, APIs, and terminal tools across .NET, React, TypeScript, SQL Server, Python, and Go.',
   about:
-    'I work as a fullstack developer at Computation ApS and am continuing a software development top-up after completing the Datamatiker programme at UCL. Outside work, I build small terminal tools and open-source projects.',
+    'I work as a fullstack developer at Computation ApS and am continuing a software development top-up after completing the Computer Science programme at UCL. Outside work, I build small terminal tools and open-source projects.',
   email: 'jeppeklh@hotmail.com',
   github: 'https://github.com/jeppeklh',
 };
