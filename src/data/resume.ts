@@ -15,7 +15,7 @@ export interface ResumeProfile {
 export const resumeProfile: ResumeProfile = {
   education: [
     {
-      program: 'Professional Bachelor in Software Development',
+      program: 'Bachelor in Software Development',
       institution: 'Erhvervsakademi SydVest (EASV)',
       note: 'Top-up',
       start: 'Aug 2026',
