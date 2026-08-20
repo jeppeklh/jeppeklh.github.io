@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="JL monogram">
+  <rect width="64" height="64" fill="#161616" />
+  <path
+    d="M24 16V42C24 49 20 52 14 52"
+    fill="none"
+    stroke="#F4F3EF"
+    stroke-width="6"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+  <path
+    d="M40 16V48H50"
+    fill="none"
+    stroke="#F4F3EF"
+    stroke-width="6"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+</svg>

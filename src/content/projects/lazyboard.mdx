@@ -1,0 +1,72 @@
+---
+title: LazyBoard
+slug: lazyboard
+year: 2026
+summary: Fast, keyboard-first GitHub Projects v2 board for the terminal.
+context: I wanted a faster way to work with GitHub Projects without living in the browser, especially for moving cards, handling issues, and staying in a terminal-first workflow.
+role: Creator and maintainer
+responsibilities:
+  - Designed the terminal-first project board experience and keyboard navigation model.
+  - Integrated GitHub Projects v2 through GraphQL for loading boards and mutating project items.
+  - Built caching, optimistic updates, and issue-linked branch workflows for daily use.
+technologies:
+  - C#
+  - .NET 9
+  - GraphQL
+  - Terminal.Gui
+featured: true
+status: Active
+githubUrl: https://github.com/jeppeklh/LazyBoard
+---
+
+## Overview
+
+LazyBoard is a terminal client for GitHub Projects v2. The goal was to make
+common project-board actions fast enough to stay inside a keyboard-first flow,
+without giving up important operations like card movement, assignment, or
+issue-linked branch creation.
+
+I built it as a standalone tool rather than a browser extension so the workflow
+could stay close to Git, GitHub CLI authentication, and the terminal environment
+where I already work.
+
+## Problem
+
+GitHub Projects works well in the browser, but many board interactions are still
+slower than they need to be when you prefer a terminal-based workflow. Moving
+through cards, reordering items, creating issue branches, and switching between
+projects all involved too much context switching.
+
+## Constraints
+
+- GitHub Projects v2 data and mutations run through GraphQL rather than a simple REST flow.
+- Startup needed to feel fast even when the network did not.
+- Terminal UI state, GitHub API work, local caching, and Git operations needed clean boundaries.
+
+## Key decisions
+
+- Keep the architecture layered: domain, application, infrastructure, and UI.
+- Show cached board data first, then swap to fresh data after synchronization.
+- Handle move and reorder interactions optimistically so the interface stays responsive.
+
+## Implementation
+
+The implementation is split into domain, application, infrastructure, and UI
+layers so the terminal interface, GitHub GraphQL integration, local caching,
+and Git operations can evolve without collapsing into one large code path.
+
+The runtime flow favors responsiveness. The board can render cached data first,
+then replace it with fresh synchronized data, while move and reorder actions use
+optimistic updates and rollback paths when mutations fail.
+
+## Outcome
+
+LazyBoard now supports the core day-to-day GitHub Projects flows I cared about,
+ships release binaries for major desktop platforms, and has 20 GitHub stars at
+the time of writing.
+
+## Reflection
+
+The most important tradeoff was between interface speed and synchronization
+correctness. The optimistic interactions make the tool feel much better, but
+they also force more discipline around rollback paths and state ownership.

@@ -1,0 +1,72 @@
+---
+title: Switchlet
+slug: switchlet
+year: 2026
+summary: Terminal profile switcher for repository-local configuration.
+context: I wanted a safer way to switch between project configuration profiles without hand-editing JSON, YAML, TOML, or dotenv files every time I changed environments.
+role: Creator and maintainer
+responsibilities:
+  - Designed the profile model and repository-local configuration workflow.
+  - Built read-only inspection, diff, status, and doctor commands around the same core configuration model.
+  - Implemented validation and safe file replacement rules so the tool could make changes without being reckless.
+technologies:
+  - Go
+  - YAML
+  - JSON
+  - TOML
+featured: true
+status: Active
+githubUrl: https://github.com/jeppeklh/switchlet
+---
+
+## Overview
+
+Switchlet is a terminal tool for applying named configuration profiles to files
+inside a repository. It handles JSON, YAML, TOML, and dotenv targets, validates
+changes before writing, and keeps normal output value-safe.
+
+The project exists because environment switching is easy to do badly. I wanted
+something that was explicit about what it touched and careful about how it wrote
+changes.
+
+## Problem
+
+Switching configuration by hand is repetitive and error-prone, especially when
+settings are spread across multiple files and formats. A small mistake can mean
+writing the wrong values, touching the wrong keys, or leaking sensitive data in
+logs and terminal output.
+
+## Constraints
+
+- The tool needed to work across multiple file formats and partial profile definitions.
+- Safety mattered more than clever automation.
+- Interactive workflows and non-interactive command output needed to share one model.
+
+## Key decisions
+
+- Only modify explicitly configured targets.
+- Validate target files and selectors before writes.
+- Keep read-only commands like `status`, `diff`, and `doctor` value-safe by default.
+
+## Implementation
+
+The CLI is built around one shared configuration model that powers both the
+interactive picker and the read-only commands like `status`, `diff`, and
+`doctor`. That keeps safety rules consistent instead of duplicating behavior
+between different code paths.
+
+For writes, the tool validates target files and selectors up front, prepares all
+affected files before replacing any of them, and uses same-directory temporary
+files so configuration changes stay explicit and recoverable.
+
+## Outcome
+
+Switchlet now supports interactive profile switching, read-only inspection and
+diff workflows, protected profiles, and release binaries for Linux, macOS, and
+Windows. It has 4 GitHub stars at the time of writing.
+
+## Reflection
+
+This project reinforced that small developer tools still need a clear safety
+model. The most important work was not just applying values, but deciding where
+the tool should refuse to guess.

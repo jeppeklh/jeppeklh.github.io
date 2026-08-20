@@ -1,0 +1,149 @@
+---
+import { aboutProfile } from '../data/about';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { experiences } from '../data/experience';
+import { resumeProfile } from '../data/resume';
+import { siteIdentity } from '../data/site';
+
+const featuredProjects = (await getCollection('projects'))
+  .filter(({ data }) => data.featured)
+  .sort((left, right) => right.data.year - left.data.year);
+---
+
+<BaseLayout
+  title={`${siteIdentity.name} | Portfolio`}
+  description={siteIdentity.intro}
+>
+  <section class="page-hero">
+      <h1>{siteIdentity.name}</h1>
+      <p class="lede">{siteIdentity.intro}</p>
+  </section>
+
+  <section class="section" id="selected-work">
+    <div class="section-head">
+      <h2>Selected work</h2>
+    </div>
+
+    <div class="section-body">
+      <ul class="compact-list" aria-label="Selected work">
+        {featuredProjects.map((project) => (
+          <li class="compact-row">
+            <h3>
+              <a
+                class="row-title-link"
+                href={project.data.githubUrl ?? project.data.externalUrl ?? `/work/${project.data.slug}`}
+              >
+                {project.data.title}
+              </a>
+            </h3>
+            <p class="row-summary">{project.data.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="section-head">
+      <h2>Experience</h2>
+    </div>
+
+    <div class="section-body">
+      <ul class="resume-list" aria-label="Experience">
+        {experiences.map((entry) => (
+          <li class="resume-row">
+            <div class="resume-row-meta">
+              <p class="meta">{entry.start}</p>
+              <p class="meta">{entry.end}</p>
+            </div>
+
+            <div class="resume-row-body">
+              <h3 class="resume-row-title">{entry.role}</h3>
+              <p class="resume-row-subtitle">{entry.company}</p>
+              <p class="resume-row-summary">{entry.summary}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="education">
+    <div class="section-head">
+      <h2>Education</h2>
+    </div>
+
+    <div class="section-body">
+      <ul class="resume-list" aria-label="Education">
+        {resumeProfile.education.map((entry) => (
+          <li class="resume-row">
+            <div class="resume-row-meta">
+              <p class="meta">{entry.start}</p>
+              <p class="meta">{entry.end}</p>
+            </div>
+
+            <div class="resume-row-body">
+              <h3 class="resume-row-title">{entry.program}</h3>
+              <p class="resume-row-subtitle">
+                {entry.institution}
+                {entry.note && ` · ${entry.note}`}
+              </p>
+              {entry.summary && <p class="resume-row-summary">{entry.summary}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="technical-profile">
+    <div class="section-head">
+      <h2>Technical interests</h2>
+    </div>
+
+    <div class="section-body">
+      <p>{resumeProfile.technicalSummary}</p>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="section-head">
+      <h2>About</h2>
+    </div>
+
+    <div class="section-body">
+      <div class="section-stack">
+        <p>{siteIdentity.about}</p>
+        <p>{aboutProfile.philosophy}</p>
+        <p>{aboutProfile.currentFocus}</p>
+        <p class="meta-list">{aboutProfile.interests.join(' · ')}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="elsewhere">
+    <div class="section-head">
+      <h2>Elsewhere</h2>
+    </div>
+
+    <div class="section-body">
+      <ul class="contact-list" aria-label="External links">
+        <li class="contact-item">
+          <p class="meta">Email</p>
+          <a href={`mailto:${siteIdentity.email}`}>{siteIdentity.email}</a>
+        </li>
+        <li class="contact-item">
+          <p class="meta">GitHub</p>
+          <a href={siteIdentity.github}>jeppeklh</a>
+        </li>
+        {siteIdentity.linkedin && (
+          <li class="contact-item">
+            <p class="meta">LinkedIn</p>
+            <a href={siteIdentity.linkedin}>Open LinkedIn profile</a>
+          </li>
+        )}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

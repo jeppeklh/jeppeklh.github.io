@@ -1,0 +1,203 @@
+---
+import PageContainer from '../components/PageContainer.astro';
+import { siteIdentity } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Portfolio',
+  description = 'Restrained personal website for an experienced software engineer.',
+} = Astro.props;
+
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const siteTagline = [siteIdentity.role, siteIdentity.location]
+  .filter((part): part is string => Boolean(part))
+  .join(' · ');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="index,follow" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta id="theme-color" name="theme-color" content="#f4f3ef" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script is:inline>
+      const storageKey = 'portfolio-theme';
+      const themeColors = { light: '#f4f3ef', dark: '#131313' };
+      const root = document.documentElement;
+      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      const themeMeta = document.getElementById('theme-color');
+
+      function getStoredTheme() {
+        try {
+          const stored = localStorage.getItem(storageKey);
+          return stored === 'dark' || stored === 'light' ? stored : 'system';
+        } catch {
+          return 'system';
+        }
+      }
+
+      function persistTheme(theme) {
+        try {
+          if (theme === 'system') {
+            localStorage.removeItem(storageKey);
+            return;
+          }
+
+          localStorage.setItem(storageKey, theme);
+        } catch {
+        }
+      }
+
+      function getSystemTheme() {
+        return mediaQuery.matches ? 'dark' : 'light';
+      }
+
+      function resolveTheme(theme) {
+        return theme === 'system' ? getSystemTheme() : theme;
+      }
+
+      function updateThemeToggle(theme) {
+        const button = document.querySelector('[data-theme-toggle]');
+
+        if (!(button instanceof HTMLButtonElement)) {
+          return;
+        }
+
+        const resolvedTheme = resolveTheme(theme);
+        const nextTheme = resolvedTheme === 'dark' ? 'light' : 'dark';
+        const modeDescription =
+          theme === 'system'
+            ? `Following system theme, currently ${resolvedTheme}.`
+            : `Theme set to ${resolvedTheme}.`;
+
+        button.setAttribute('aria-checked', String(resolvedTheme === 'dark'));
+        button.dataset.themeMode = resolvedTheme;
+        button.setAttribute(
+          'aria-label',
+          `${modeDescription} Activate to switch to ${nextTheme}.`,
+        );
+        button.setAttribute('title', `${modeDescription} Activate to switch to ${nextTheme}.`);
+      }
+
+      function applyTheme(theme) {
+        if (theme === 'system') {
+          root.removeAttribute('data-theme');
+        } else {
+          root.setAttribute('data-theme', theme);
+        }
+
+        root.dataset.themePreference = theme;
+
+        const resolvedTheme = resolveTheme(theme);
+
+        if (themeMeta) {
+          themeMeta.setAttribute('content', themeColors[resolvedTheme]);
+        }
+
+        updateThemeToggle(theme);
+      }
+
+      function cycleTheme() {
+        const currentTheme = root.dataset.themePreference || 'system';
+        const nextTheme = resolveTheme(currentTheme) === 'dark' ? 'light' : 'dark';
+
+        persistTheme(nextTheme);
+        applyTheme(nextTheme);
+      }
+
+      function syncSystemTheme() {
+        if ((root.dataset.themePreference || 'system') === 'system') {
+          applyTheme('system');
+        }
+      }
+
+      applyTheme(getStoredTheme());
+
+      if (typeof mediaQuery.addEventListener === 'function') {
+        mediaQuery.addEventListener('change', syncSystemTheme);
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const button = document.querySelector('[data-theme-toggle]');
+
+        if (!button) {
+          return;
+        }
+
+        button.addEventListener('click', cycleTheme);
+        updateThemeToggle(root.dataset.themePreference || 'system');
+      });
+    </script>
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <PageContainer>
+      <header class="site-header">
+        <div class="site-brand">
+          <a class="site-name" href="/">{siteIdentity.name}</a>
+          {siteTagline && <p class="site-tagline">{siteTagline}</p>}
+        </div>
+
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li>
+              <a href="/" aria-current={pathname === '/' ? 'page' : undefined}>Home</a>
+            </li>
+            <li>
+              <a href="/#selected-work">Work</a>
+            </li>
+            <li>
+              <a href="/#experience">Resume</a>
+            </li>
+            <li>
+              <a href="/#about">About</a>
+            </li>
+            <li>
+              <button
+                class="theme-toggle"
+                type="button"
+                role="switch"
+                aria-checked="false"
+                data-theme-toggle
+              >
+                <span class="sr-only">Toggle color theme</span>
+                <span class="theme-toggle-visual" aria-hidden="true">
+                  <svg class="theme-icon theme-icon-sun" viewBox="0 0 12 12" fill="none">
+                    <circle cx="6" cy="6" r="2" stroke="currentColor" stroke-width="1" />
+                    <path d="M6 0.75V2M6 10V11.25M0.75 6H2M10 6H11.25M1.7 1.7L2.6 2.6M9.4 9.4L10.3 10.3M1.7 10.3L2.6 9.4M9.4 2.6L10.3 1.7" stroke="currentColor" stroke-width="1" stroke-linecap="square" />
+                  </svg>
+                  <span class="theme-toggle-track">
+                    <span class="theme-toggle-thumb"></span>
+                  </span>
+                  <svg class="theme-icon theme-icon-moon" viewBox="0 0 12 12" fill="none">
+                    <path d="M7.75 1.1A4.85 4.85 0 1 0 10.9 7.75 4.4 4.4 0 0 1 7.75 1.1Z" stroke="currentColor" stroke-width="1" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+      <main id="content" class="site-main" tabindex="-1">
+        <slot />
+      </main>
+    </PageContainer>
+  </body>
+</html>
