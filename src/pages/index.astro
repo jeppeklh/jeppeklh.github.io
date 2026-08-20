@@ -1,5 +1,4 @@
 ---
-import { aboutProfile } from '../data/about';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { experiences } from '../data/experience';
@@ -113,12 +112,7 @@ const featuredProjects = (await getCollection('projects'))
     </div>
 
     <div class="section-body">
-      <div class="section-stack">
-        <p>{siteIdentity.about}</p>
-        <p>{aboutProfile.philosophy}</p>
-        <p>{aboutProfile.currentFocus}</p>
-        <p class="meta-list">{aboutProfile.interests.join(' · ')}</p>
-      </div>
+      <p>{siteIdentity.about}</p>
     </div>
   </section>
 
