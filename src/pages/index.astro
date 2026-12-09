@@ -60,7 +60,7 @@ const featuredProjects = (await getCollection('projects'))
             <div class="resume-row-body">
               <h3 class="resume-row-title">{entry.role}</h3>
               <p class="resume-row-subtitle">{entry.company}</p>
-              <p class="resume-row-summary">{entry.summary}</p>
+              {entry.summary.map((line) => <p class="resume-row-summary">{line}</p>)}
             </div>
           </li>
         ))}
